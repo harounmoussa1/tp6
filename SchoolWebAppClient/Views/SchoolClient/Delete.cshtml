@@ -1,0 +1,50 @@
+@model SchoolWebAppClient.Models.SchoolClient
+@{
+    ViewData["Title"] = "Delete School";
+}
+
+<div class="container mt-4" style="max-width:560px;">
+    <h2 class="mb-4 text-danger">Delete School</h2>
+
+    <div class="alert alert-warning">
+        Are you sure you want to delete <strong>@Model.Name</strong>? This action cannot be undone.
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Name</dt>
+                <dd class="col-sm-8">@Model.Name</dd>
+
+                <dt class="col-sm-4">Sections</dt>
+                <dd class="col-sm-8">@Model.Sections</dd>
+
+                <dt class="col-sm-4">Director</dt>
+                <dd class="col-sm-8">@Model.Director</dd>
+
+                <dt class="col-sm-4">Rating</dt>
+                <dd class="col-sm-8">⭐ @Model.Rating.ToString("0.0")</dd>
+
+                <dt class="col-sm-4">Website</dt>
+                <dd class="col-sm-8">
+                    @if (!string.IsNullOrEmpty(Model.WebSite))
+                    {
+                        <a href="@Model.WebSite" target="_blank">@Model.WebSite</a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">—</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <form asp-action="DeleteSchool" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a asp-action="GetAllSchools" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

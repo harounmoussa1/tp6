@@ -1,0 +1,43 @@
+@model SchoolWebAppClient.Models.SchoolClient
+@{
+    ViewData["Title"] = "School Details";
+}
+
+<div class="container mt-4" style="max-width:600px;">
+    <h2 class="mb-4">School Details</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold fs-5">@Model.Name</div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Sections</dt>
+                <dd class="col-sm-8">@Model.Sections</dd>
+
+                <dt class="col-sm-4">Director</dt>
+                <dd class="col-sm-8">@Model.Director</dd>
+
+                <dt class="col-sm-4">Rating</dt>
+                <dd class="col-sm-8">
+                    <span class="badge bg-warning text-dark">⭐ @Model.Rating.ToString("0.0") / 5</span>
+                </dd>
+
+                <dt class="col-sm-4">Website</dt>
+                <dd class="col-sm-8">
+                    @if (!string.IsNullOrEmpty(Model.WebSite))
+                    {
+                        <a href="@Model.WebSite" target="_blank">@Model.WebSite</a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Not available</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer d-flex gap-2">
+            <a asp-action="EditSchool" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+            <a asp-action="DeleteSchool" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
+            <a asp-action="GetAllSchools" class="btn btn-outline-secondary ms-auto">Back to list</a>
+        </div>
+    </div>
+</div>

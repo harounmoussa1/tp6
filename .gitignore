@@ -1,0 +1,13 @@
+## .NET
+bin/
+obj/
+*.user
+.vs/
+
+## Local DB files
+*.mdf
+*.ldf
+
+## OS
+Thumbs.db
+.DS_Store

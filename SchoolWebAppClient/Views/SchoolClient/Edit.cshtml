@@ -1,0 +1,55 @@
+@model SchoolWebAppClient.Models.SchoolClient
+@{
+    ViewData["Title"] = "Edit School";
+}
+
+<div class="container mt-4" style="max-width:600px;">
+    <h2 class="mb-4">Edit School</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form asp-action="EditSchool" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-semibold"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Sections" class="form-label fw-semibold"></label>
+                    <input asp-for="Sections" class="form-control" />
+                    <span asp-validation-for="Sections" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Director" class="form-label fw-semibold"></label>
+                    <input asp-for="Director" class="form-control" />
+                    <span asp-validation-for="Director" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Rating" class="form-label fw-semibold"></label>
+                    <input asp-for="Rating" type="number" step="0.1" min="0" max="5" class="form-control" />
+                    <span asp-validation-for="Rating" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="WebSite" class="form-label fw-semibold">Website <span class="text-muted fw-normal">(optional)</span></label>
+                    <input asp-for="WebSite" class="form-control" />
+                    <span asp-validation-for="WebSite" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-warning">Save Changes</button>
+                    <a asp-action="GetAllSchools" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
